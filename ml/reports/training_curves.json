@@ -1,0 +1,137 @@
+{
+  "learning_curve_crop": {
+    "full": {
+      "rows": [
+        176,
+        402,
+        628,
+        854,
+        1081,
+        1307,
+        1533,
+        1760
+      ],
+      "train_acc": [
+        0.9977,
+        0.9975,
+        0.9959,
+        0.996,
+        0.9957,
+        0.9948,
+        0.995,
+        0.9951
+      ],
+      "cv_acc": [
+        0.9655,
+        0.9914,
+        0.9936,
+        0.9927,
+        0.9941,
+        0.9945,
+        0.9941,
+        0.9945
+      ]
+    },
+    "climate_only": {
+      "rows": [
+        176,
+        402,
+        628,
+        854,
+        1081,
+        1307,
+        1533,
+        1760
+      ],
+      "train_acc": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cv_acc": [
+        0.8536,
+        0.9145,
+        0.9355,
+        0.9459,
+        0.9559,
+        0.9586,
+        0.9627,
+        0.9618
+      ]
+    }
+  },
+  "long_horizon_groups": [
+    "All rows",
+    "Last record was a bad year"
+  ],
+  "training_curve": {
+    "iterations_total": 700,
+    "best_validation_iteration": 55,
+    "mae_log_at_end": {
+      "train": 0.165,
+      "validation": 0.2281,
+      "test": 0.2397
+    },
+    "mae_log_at_best": {
+      "train": 0.2207,
+      "validation": 0.2248,
+      "test": 0.2396
+    },
+    "mae_log_at_1": {
+      "train": 0.2754,
+      "validation": 0.237,
+      "test": 0.2541
+    }
+  },
+  "learning_curve_yield": {
+    "fraction": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "train_rows": [
+      4231,
+      8462,
+      21157,
+      42314,
+      63471,
+      84629
+    ],
+    "validation_median_pct": [
+      14.6,
+      15.2,
+      15.4,
+      14.8,
+      14.6,
+      14.3
+    ],
+    "test_median_pct": [
+      15.1,
+      15.2,
+      15.6,
+      15.2,
+      15.0,
+      14.9
+    ]
+  },
+  "test_error_distribution": {
+    "median_abs_pct": 15.1,
+    "within_20pct": 59.6,
+    "within_10pct": 36.8,
+    "within_30pct": 73.0,
+    "median_bias_pct": -0.2
+  },
+  "test_error_by_year": {
+    "2013": 14.8,
+    "2014": 15.2,
+    "2015": 18.0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "plans": 3430,
+  "crop_evaluations": 13446,
+  "errors": 0,
+  "flags_by_check": {
+    "R1": 365,
+    "P2": 109,
+    "P1": 27,
+    "Y3": 17,
+    "Y1": 1
+  },
+  "state_level_pairs_compared": 207,
+  "state_level_median_abs_pct_gap": 0.1,
+  "state_level_within_25pct": 99.5
+}

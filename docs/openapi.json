@@ -1,0 +1,6241 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "AgriSetu AI API",
+  "description": "Smart agricultural land leasing & farm intelligence platform. Login with /api/auth/login, then use the Authorize button (Bearer token).",
+  "version": "2.0"
+ },
+ "paths": {
+  "/api/auth/register": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Register",
+    "operationId": "register_api_auth_register_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RegisterIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Login",
+    "operationId": "login_api_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TokenOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Me",
+    "operationId": "me_api_auth_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserOut"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "patch": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Update Me",
+    "operationId": "update_me_api_auth_me_patch",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MeUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UserOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/auth/change-password": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Change Password",
+    "operationId": "change_password_api_auth_change_password_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PasswordChange"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/profile/farmer": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Get Farmer",
+    "operationId": "get_farmer_api_profile_farmer_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FarmerProfileOut"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "put": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Put Farmer",
+    "operationId": "put_farmer_api_profile_farmer_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FarmerProfileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/FarmerProfileOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/profile/owner": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Get Owner",
+    "operationId": "get_owner_api_profile_owner_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerProfileOut"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "put": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Put Owner",
+    "operationId": "put_owner_api_profile_owner_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OwnerProfileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OwnerProfileOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/profile/users/{user_id}": {
+   "get": {
+    "tags": [
+     "profiles"
+    ],
+    "summary": "Public Profile",
+    "description": "Public view of another user. Contact details only after a lease request between them is accepted.",
+    "operationId": "public_profile_api_profile_users__user_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "user_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "User Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lands": {
+   "post": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Create Land",
+    "operationId": "create_land_api_lands_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LandIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LandOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Search Lands",
+    "operationId": "search_lands_api_lands_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "state",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "State"
+      }
+     },
+     {
+      "name": "district",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "District"
+      }
+     },
+     {
+      "name": "soil_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Soil Type"
+      }
+     },
+     {
+      "name": "irrigation",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Irrigation"
+      }
+     },
+     {
+      "name": "min_area",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Area"
+      }
+     },
+     {
+      "name": "max_area",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Max Area"
+      }
+     },
+     {
+      "name": "max_rent",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Max Rent"
+      }
+     },
+     {
+      "name": "lease_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Lease Type"
+      }
+     },
+     {
+      "name": "min_farmer_share",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Farmer Share"
+      }
+     },
+     {
+      "name": "near_lat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Near Lat"
+      }
+     },
+     {
+      "name": "near_lng",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Near Lng"
+      }
+     },
+     {
+      "name": "radius_km",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "number",
+       "default": 50,
+       "title": "Radius Km"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "newest",
+        "distance",
+        "area",
+        "rent"
+       ],
+       "type": "string",
+       "default": "newest",
+       "title": "Sort"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "minimum": 1,
+       "default": 1,
+       "title": "Page"
+      }
+     },
+     {
+      "name": "page_size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 100,
+       "minimum": 1,
+       "default": 20,
+       "title": "Page Size"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Search Lands Api Lands Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lands/mine": {
+   "get": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "My Lands",
+    "operationId": "my_lands_api_lands_mine_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LandOut"
+         },
+         "type": "array",
+         "title": "Response My Lands Api Lands Mine Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/lands/recommended": {
+   "get": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Recommended Lands",
+    "description": "AI land recommendation for the logged-in farmer (profile x land x AI crop plan).",
+    "operationId": "recommended_lands_api_lands_recommended_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "season",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 30,
+       "minimum": 1,
+       "default": 10,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lands/{land_id}": {
+   "get": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Get Land",
+    "operationId": "get_land_api_lands__land_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "land_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Land Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LandOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Update Land",
+    "operationId": "update_land_api_lands__land_id__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "land_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Land Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LandUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LandOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Delete Land",
+    "operationId": "delete_land_api_lands__land_id__delete",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "land_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Land Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lands/{land_id}/images": {
+   "post": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Upload Image",
+    "operationId": "upload_image_api_lands__land_id__images_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "land_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Land Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "$ref": "#/components/schemas/Body_upload_image_api_lands__land_id__images_post"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LandOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lands/{land_id}/farm-plan": {
+   "post": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Land Farm Plan",
+    "description": "Run the AI farm plan for this land (soil card + location from the listing, climate normals if no weather given).",
+    "operationId": "land_farm_plan_api_lands__land_id__farm_plan_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "land_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Land Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LandPlanIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lands/{land_id}/suitability": {
+   "get": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Land Suitability",
+    "operationId": "land_suitability_api_lands__land_id__suitability_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "land_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Land Id"
+      }
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lands/{land_id}/weather": {
+   "get": {
+    "tags": [
+     "lands"
+    ],
+    "summary": "Land Weather",
+    "operationId": "land_weather_api_lands__land_id__weather_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "land_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Land Id"
+      }
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lease-requests": {
+   "get": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "List Requests",
+    "operationId": "list_requests_api_lease_requests_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/LeaseRequestOut"
+         },
+         "type": "array",
+         "title": "Response List Requests Api Lease Requests Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Create Request",
+    "operationId": "create_request_api_lease_requests_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LeaseRequestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LeaseRequestOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/lease-requests/{req_id}": {
+   "get": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Get Request",
+    "operationId": "get_request_api_lease_requests__req_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "req_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Req Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lease-requests/{req_id}/withdraw": {
+   "post": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Withdraw",
+    "operationId": "withdraw_api_lease_requests__req_id__withdraw_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "req_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Req Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LeaseRequestOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lease-requests/{req_id}/respond": {
+   "post": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Respond",
+    "operationId": "respond_api_lease_requests__req_id__respond_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "req_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Req Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RespondIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agreements": {
+   "get": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "List Agreements",
+    "operationId": "list_agreements_api_agreements_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/AgreementOut"
+         },
+         "type": "array",
+         "title": "Response List Agreements Api Agreements Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/agreements/{ag_id}": {
+   "get": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Get Agreement",
+    "operationId": "get_agreement_api_agreements__ag_id__get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agreements/{ag_id}/accept": {
+   "post": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Accept Agreement",
+    "operationId": "accept_agreement_api_agreements__ag_id__accept_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AgreementOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agreements/{ag_id}/terminate": {
+   "post": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Terminate",
+    "operationId": "terminate_api_agreements__ag_id__terminate_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     },
+     {
+      "name": "reason",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Reason"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AgreementOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agreements/{ag_id}/pdf": {
+   "get": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Agreement Pdf",
+    "operationId": "agreement_pdf_api_agreements__ag_id__pdf_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agreements/{ag_id}/expenses": {
+   "post": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Add Expense",
+    "operationId": "add_expense_api_agreements__ag_id__expenses_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ExpenseIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ExpenseOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "List Expenses",
+    "operationId": "list_expenses_api_agreements__ag_id__expenses_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ExpenseOut"
+         },
+         "title": "Response List Expenses Api Agreements  Ag Id  Expenses Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agreements/{ag_id}/settlement-preview": {
+   "get": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Settlement Preview",
+    "operationId": "settlement_preview_api_agreements__ag_id__settlement_preview_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     },
+     {
+      "name": "harvest_quantity_q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "title": "Harvest Quantity Q"
+      }
+     },
+     {
+      "name": "sale_price_per_q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "title": "Sale Price Per Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/agreements/{ag_id}/harvest": {
+   "post": {
+    "tags": [
+     "lease requests & agreements"
+    ],
+    "summary": "Record Harvest",
+    "description": "Record the actual harvest and sale -> final settlement -> agreement COMPLETED, land available again.",
+    "operationId": "record_harvest_api_agreements__ag_id__harvest_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "ag_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Ag Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HarvestIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AgreementOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/weather": {
+   "get": {
+    "tags": [
+     "weather, notifications, complaints, dashboard"
+    ],
+    "summary": "Weather",
+    "operationId": "weather_api_weather_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "lat",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "maximum": 38,
+       "minimum": 6,
+       "title": "Lat"
+      }
+     },
+     {
+      "name": "lng",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "number",
+       "maximum": 98,
+       "minimum": 68,
+       "title": "Lng"
+      }
+     },
+     {
+      "name": "season",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/notifications": {
+   "get": {
+    "tags": [
+     "weather, notifications, complaints, dashboard"
+    ],
+    "summary": "Notifications",
+    "operationId": "notifications_api_notifications_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "unread_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Unread Only"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/NotificationOut"
+         },
+         "title": "Response Notifications Api Notifications Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/notifications/{nid}/read": {
+   "post": {
+    "tags": [
+     "weather, notifications, complaints, dashboard"
+    ],
+    "summary": "Mark Read",
+    "operationId": "mark_read_api_notifications__nid__read_post",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "nid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Nid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/notifications/read-all": {
+   "post": {
+    "tags": [
+     "weather, notifications, complaints, dashboard"
+    ],
+    "summary": "Mark All",
+    "operationId": "mark_all_api_notifications_read_all_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/complaints": {
+   "get": {
+    "tags": [
+     "weather, notifications, complaints, dashboard"
+    ],
+    "summary": "My Complaints",
+    "operationId": "my_complaints_api_complaints_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/ComplaintOut"
+         },
+         "type": "array",
+         "title": "Response My Complaints Api Complaints Get"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   },
+   "post": {
+    "tags": [
+     "weather, notifications, complaints, dashboard"
+    ],
+    "summary": "Complain",
+    "operationId": "complain_api_complaints_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ComplaintIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComplaintOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/dashboard": {
+   "get": {
+    "tags": [
+     "weather, notifications, complaints, dashboard"
+    ],
+    "summary": "Dashboard",
+    "operationId": "dashboard_api_dashboard_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/admin/stats": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Stats",
+    "operationId": "stats_api_admin_stats_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/admin/users": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Users",
+    "operationId": "users_api_admin_users_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "role",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Role"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/users/{uid}": {
+   "patch": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Set User Active",
+    "operationId": "set_user_active_api_admin_users__uid__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Uid"
+      }
+     },
+     {
+      "name": "is_active",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "boolean",
+       "title": "Is Active"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lands": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "All Lands",
+    "operationId": "all_lands_api_admin_lands_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/lands/{lid}/status": {
+   "patch": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Set Land Status",
+    "operationId": "set_land_status_api_admin_lands__lid__status_patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "lid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Lid"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/agreements": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "All Agreements",
+    "operationId": "all_agreements_api_admin_agreements_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/admin/lease-requests": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "All Requests",
+    "operationId": "all_requests_api_admin_lease_requests_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/admin/farm-plans": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "All Plans",
+    "operationId": "all_plans_api_admin_farm_plans_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ]
+   }
+  },
+  "/api/admin/audit-logs": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Logs",
+    "operationId": "logs_api_admin_audit_logs_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "action",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Action"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 200,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/complaints": {
+   "get": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Complaints",
+    "operationId": "complaints_api_admin_complaints_get",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ComplaintOut"
+         },
+         "title": "Response Complaints Api Admin Complaints Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/complaints/{cid}": {
+   "patch": {
+    "tags": [
+     "admin"
+    ],
+    "summary": "Resolve",
+    "operationId": "resolve_api_admin_complaints__cid__patch",
+    "security": [
+     {
+      "HTTPBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Cid"
+      }
+     },
+     {
+      "name": "resolution",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Resolution"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComplaintOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/predict/crop": {
+   "post": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Predict Crop",
+    "operationId": "predict_crop_api_predict_crop_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CropIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/predict/yield": {
+   "post": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Predict Yield",
+    "operationId": "predict_yield_api_predict_yield_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/YieldIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/predict/fertilizer": {
+   "post": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Predict Fertilizer",
+    "operationId": "predict_fertilizer_api_predict_fertilizer_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FertIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calculate/cost": {
+   "post": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Calculate Cost",
+    "operationId": "calculate_cost_api_calculate_cost_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CostIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calculate/profit": {
+   "post": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Calculate Profit",
+    "operationId": "calculate_profit_api_calculate_profit_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfitIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/calculate/share": {
+   "post": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Calculate Share",
+    "operationId": "calculate_share_api_calculate_share_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShareIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/farm-plan": {
+   "post": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Farm Plan Endpoint",
+    "operationId": "farm_plan_endpoint_api_farm_plan_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FarmPlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/meta/states": {
+   "get": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "States",
+    "operationId": "states_api_meta_states_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/meta/districts": {
+   "get": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Districts",
+    "operationId": "districts_api_meta_districts_get",
+    "parameters": [
+     {
+      "name": "state",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "State"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/meta/crops": {
+   "get": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Crops",
+    "operationId": "crops_api_meta_crops_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/meta/sharing-templates": {
+   "get": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Templates",
+    "operationId": "templates_api_meta_sharing_templates_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/meta/model-reports": {
+   "get": {
+    "tags": [
+     "AI engine"
+    ],
+    "summary": "Model Reports",
+    "operationId": "model_reports_api_meta_model_reports_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "health"
+    ],
+    "summary": "Health",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AgreementOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "request_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Request Id"
+     },
+     "land_id": {
+      "type": "integer",
+      "title": "Land Id"
+     },
+     "farmer_id": {
+      "type": "integer",
+      "title": "Farmer Id"
+     },
+     "owner_id": {
+      "type": "integer",
+      "title": "Owner Id"
+     },
+     "crop": {
+      "type": "string",
+      "title": "Crop"
+     },
+     "season": {
+      "type": "string",
+      "title": "Season"
+     },
+     "start_date": {
+      "type": "string",
+      "format": "date",
+      "title": "Start Date"
+     },
+     "end_date": {
+      "type": "string",
+      "format": "date",
+      "title": "End Date"
+     },
+     "farmer_share_pct": {
+      "type": "integer",
+      "title": "Farmer Share Pct"
+     },
+     "settlement_mode": {
+      "type": "string",
+      "title": "Settlement Mode"
+     },
+     "owner_pays": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Owner Pays"
+     },
+     "terms": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Terms"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "owner_accepted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owner Accepted At"
+     },
+     "farmer_accepted_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Farmer Accepted At"
+     },
+     "harvest_quantity_q": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Harvest Quantity Q"
+     },
+     "sale_price_per_q": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sale Price Per Q"
+     },
+     "settlement": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Settlement"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "request_id",
+     "land_id",
+     "farmer_id",
+     "owner_id",
+     "crop",
+     "season",
+     "start_date",
+     "end_date",
+     "farmer_share_pct",
+     "settlement_mode",
+     "owner_pays",
+     "terms",
+     "status",
+     "owner_accepted_at",
+     "farmer_accepted_at",
+     "harvest_quantity_q",
+     "sale_price_per_q",
+     "settlement",
+     "created_at"
+    ],
+    "title": "AgreementOut"
+   },
+   "Body_upload_image_api_lands__land_id__images_post": {
+    "properties": {
+     "file": {
+      "type": "string",
+      "contentMediaType": "application/octet-stream",
+      "title": "File"
+     }
+    },
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "title": "Body_upload_image_api_lands__land_id__images_post"
+   },
+   "ComplaintIn": {
+    "properties": {
+     "subject": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 3,
+      "title": "Subject"
+     },
+     "body": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 5,
+      "title": "Body"
+     },
+     "entity": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "land",
+         "agreement",
+         "user",
+         "request"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entity"
+     },
+     "entity_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entity Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "subject",
+     "body"
+    ],
+    "title": "ComplaintIn"
+   },
+   "ComplaintOut": {
+    "properties": {
+     "subject": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 3,
+      "title": "Subject"
+     },
+     "body": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 5,
+      "title": "Body"
+     },
+     "entity": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "land",
+         "agreement",
+         "user",
+         "request"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entity"
+     },
+     "entity_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entity Id"
+     },
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "user_id": {
+      "type": "integer",
+      "title": "User Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "resolution": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Resolution"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "subject",
+     "body",
+     "id",
+     "user_id",
+     "status",
+     "resolution",
+     "created_at"
+    ],
+    "title": "ComplaintOut"
+   },
+   "CostIn": {
+    "properties": {
+     "crop": {
+      "type": "string",
+      "title": "Crop",
+      "examples": [
+       "wheat"
+      ]
+     },
+     "land_size_acres": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Land Size Acres"
+     },
+     "nitrogen": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nitrogen",
+      "description": "Soil Health Card available N, kg/ha"
+     },
+     "phosphorus": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phosphorus",
+      "description": "available P, kg/ha"
+     },
+     "potassium": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Potassium",
+      "description": "available K, kg/ha"
+     },
+     "ph": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ph"
+     },
+     "organic_carbon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organic Carbon"
+     },
+     "irrigation": {
+      "type": "string",
+      "enum": [
+       "none",
+       "limited",
+       "canal",
+       "borewell",
+       "drip"
+      ],
+      "title": "Irrigation",
+      "default": "none"
+     },
+     "cost_overrides_per_acre": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cost Overrides Per Acre",
+      "description": "any of ['seeds', 'fertilizer', 'pesticide', 'labour', 'irrigation', 'machinery', 'other']"
+     }
+    },
+    "type": "object",
+    "required": [
+     "crop",
+     "land_size_acres"
+    ],
+    "title": "CostIn"
+   },
+   "CropIn": {
+    "properties": {
+     "N": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "N",
+      "description": "Kaggle dataset scale (0-140)",
+      "examples": [
+       90
+      ]
+     },
+     "P": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "P",
+      "examples": [
+       42
+      ]
+     },
+     "K": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "K",
+      "examples": [
+       43
+      ]
+     },
+     "temperature": {
+      "type": "number",
+      "title": "Temperature",
+      "examples": [
+       20.9
+      ]
+     },
+     "humidity": {
+      "type": "number",
+      "title": "Humidity",
+      "examples": [
+       82
+      ]
+     },
+     "ph": {
+      "type": "number",
+      "title": "Ph",
+      "examples": [
+       6.5
+      ]
+     },
+     "rainfall": {
+      "type": "number",
+      "title": "Rainfall",
+      "description": "Kaggle dataset scale (mm)",
+      "examples": [
+       203
+      ]
+     },
+     "top_k": {
+      "type": "integer",
+      "title": "Top K",
+      "default": 3
+     }
+    },
+    "type": "object",
+    "required": [
+     "temperature",
+     "humidity",
+     "ph",
+     "rainfall"
+    ],
+    "title": "CropIn"
+   },
+   "ExpenseIn": {
+    "properties": {
+     "head": {
+      "type": "string",
+      "enum": [
+       "seeds",
+       "fertilizer",
+       "pesticide",
+       "labour",
+       "irrigation",
+       "machinery",
+       "other"
+      ],
+      "title": "Head"
+     },
+     "amount_rs": {
+      "type": "number",
+      "maximum": 100000000.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Amount Rs"
+     },
+     "paid_by": {
+      "type": "string",
+      "enum": [
+       "OWNER",
+       "FARMER"
+      ],
+      "title": "Paid By"
+     },
+     "spent_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Spent On"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "head",
+     "amount_rs",
+     "paid_by",
+     "spent_on"
+    ],
+    "title": "ExpenseIn"
+   },
+   "ExpenseOut": {
+    "properties": {
+     "head": {
+      "type": "string",
+      "enum": [
+       "seeds",
+       "fertilizer",
+       "pesticide",
+       "labour",
+       "irrigation",
+       "machinery",
+       "other"
+      ],
+      "title": "Head"
+     },
+     "amount_rs": {
+      "type": "number",
+      "maximum": 100000000.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Amount Rs"
+     },
+     "paid_by": {
+      "type": "string",
+      "enum": [
+       "OWNER",
+       "FARMER"
+      ],
+      "title": "Paid By"
+     },
+     "spent_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Spent On"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "agreement_id": {
+      "type": "integer",
+      "title": "Agreement Id"
+     },
+     "created_by": {
+      "type": "integer",
+      "title": "Created By"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "head",
+     "amount_rs",
+     "paid_by",
+     "spent_on",
+     "id",
+     "agreement_id",
+     "created_by",
+     "created_at"
+    ],
+    "title": "ExpenseOut"
+   },
+   "FarmPlanIn": {
+    "properties": {
+     "state": {
+      "type": "string",
+      "title": "State",
+      "examples": [
+       "Madhya Pradesh"
+      ]
+     },
+     "district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "District",
+      "examples": [
+       "Sehore"
+      ]
+     },
+     "season": {
+      "type": "string",
+      "enum": [
+       "kharif",
+       "rabi",
+       "zaid"
+      ],
+      "title": "Season"
+     },
+     "land_size_acres": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Land Size Acres",
+      "examples": [
+       5
+      ]
+     },
+     "soil_type": {
+      "type": "string",
+      "enum": [
+       "alluvial",
+       "black",
+       "red",
+       "laterite",
+       "sandy",
+       "loamy",
+       "clay"
+      ],
+      "title": "Soil Type"
+     },
+     "irrigation": {
+      "type": "string",
+      "enum": [
+       "none",
+       "limited",
+       "canal",
+       "borewell",
+       "drip"
+      ],
+      "title": "Irrigation",
+      "default": "none"
+     },
+     "temperature": {
+      "type": "number",
+      "title": "Temperature",
+      "description": "average season temperature, deg C",
+      "examples": [
+       27.5
+      ]
+     },
+     "humidity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Humidity",
+      "examples": [
+       78
+      ]
+     },
+     "rainfall_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rainfall Mm",
+      "description": "expected seasonal rainfall (IMD normal if empty)",
+      "examples": [
+       950
+      ]
+     },
+     "ph": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ph",
+      "examples": [
+       7.6
+      ]
+     },
+     "nitrogen": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nitrogen",
+      "description": "Soil Health Card N kg/ha",
+      "examples": [
+       240
+      ]
+     },
+     "phosphorus": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phosphorus",
+      "examples": [
+       14
+      ]
+     },
+     "potassium": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Potassium",
+      "examples": [
+       320
+      ]
+     },
+     "organic_carbon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organic Carbon",
+      "examples": [
+       0.45
+      ]
+     },
+     "crop": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Crop",
+      "description": "force a crop; empty = AI chooses"
+     },
+     "market_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Market Price",
+      "description": "Rs/quintal for the forced crop"
+     },
+     "market_prices": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Market Prices"
+     },
+     "cost_overrides_per_acre": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cost Overrides Per Acre"
+     },
+     "farmer_share": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Farmer Share",
+      "description": "75 or 0.75; empty = AI recommends"
+     },
+     "custom_owner_pays": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Custom Owner Pays"
+     },
+     "land_rent_per_acre_year": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Land Rent Per Acre Year"
+     }
+    },
+    "type": "object",
+    "required": [
+     "state",
+     "season",
+     "land_size_acres",
+     "soil_type",
+     "temperature"
+    ],
+    "title": "FarmPlanIn"
+   },
+   "FarmerProfileIn": {
+    "properties": {
+     "experience_years": {
+      "type": "integer",
+      "maximum": 80.0,
+      "minimum": 0.0,
+      "title": "Experience Years",
+      "default": 0
+     },
+     "preferred_crops": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Preferred Crops",
+      "default": []
+     },
+     "soil_preference": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "alluvial",
+        "black",
+        "red",
+        "laterite",
+        "sandy",
+        "loamy",
+        "clay"
+       ]
+      },
+      "type": "array",
+      "title": "Soil Preference",
+      "default": []
+     },
+     "desired_area_min": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desired Area Min"
+     },
+     "desired_area_max": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desired Area Max"
+     },
+     "preferred_state": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred State"
+     },
+     "preferred_district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred District"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 90.0,
+        "minimum": -90.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lng": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 180.0,
+        "minimum": -180.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lng"
+     },
+     "max_distance_km": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Distance Km",
+      "default": 50
+     },
+     "irrigation_required": {
+      "type": "boolean",
+      "title": "Irrigation Required",
+      "default": false
+     },
+     "budget_max_rent_per_acre": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Budget Max Rent Per Acre"
+     },
+     "investment_capacity_rs": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Investment Capacity Rs"
+     },
+     "preferred_farmer_share": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 90.0,
+        "minimum": 10.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred Farmer Share"
+     },
+     "bio": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bio"
+     }
+    },
+    "type": "object",
+    "title": "FarmerProfileIn"
+   },
+   "FarmerProfileOut": {
+    "properties": {
+     "experience_years": {
+      "type": "integer",
+      "maximum": 80.0,
+      "minimum": 0.0,
+      "title": "Experience Years",
+      "default": 0
+     },
+     "preferred_crops": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Preferred Crops",
+      "default": []
+     },
+     "soil_preference": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "alluvial",
+        "black",
+        "red",
+        "laterite",
+        "sandy",
+        "loamy",
+        "clay"
+       ]
+      },
+      "type": "array",
+      "title": "Soil Preference",
+      "default": []
+     },
+     "desired_area_min": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desired Area Min"
+     },
+     "desired_area_max": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Desired Area Max"
+     },
+     "preferred_state": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred State"
+     },
+     "preferred_district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred District"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 90.0,
+        "minimum": -90.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lng": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 180.0,
+        "minimum": -180.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lng"
+     },
+     "max_distance_km": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Distance Km",
+      "default": 50
+     },
+     "irrigation_required": {
+      "type": "boolean",
+      "title": "Irrigation Required",
+      "default": false
+     },
+     "budget_max_rent_per_acre": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Budget Max Rent Per Acre"
+     },
+     "investment_capacity_rs": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Investment Capacity Rs"
+     },
+     "preferred_farmer_share": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 90.0,
+        "minimum": 10.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred Farmer Share"
+     },
+     "bio": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bio"
+     },
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "user_id": {
+      "type": "integer",
+      "title": "User Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "user_id"
+    ],
+    "title": "FarmerProfileOut"
+   },
+   "FertIn": {
+    "properties": {
+     "crop": {
+      "type": "string",
+      "title": "Crop",
+      "examples": [
+       "wheat"
+      ]
+     },
+     "land_size_acres": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Land Size Acres"
+     },
+     "nitrogen": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nitrogen",
+      "description": "Soil Health Card available N, kg/ha"
+     },
+     "phosphorus": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phosphorus",
+      "description": "available P, kg/ha"
+     },
+     "potassium": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Potassium",
+      "description": "available K, kg/ha"
+     },
+     "ph": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ph"
+     },
+     "organic_carbon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organic Carbon"
+     }
+    },
+    "type": "object",
+    "required": [
+     "crop",
+     "land_size_acres"
+    ],
+    "title": "FertIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HarvestIn": {
+    "properties": {
+     "harvest_quantity_q": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Harvest Quantity Q"
+     },
+     "sale_price_per_q": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Sale Price Per Q"
+     }
+    },
+    "type": "object",
+    "required": [
+     "harvest_quantity_q",
+     "sale_price_per_q"
+    ],
+    "title": "HarvestIn"
+   },
+   "LandIn": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 3,
+      "title": "Title"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "state": {
+      "type": "string",
+      "title": "State"
+     },
+     "district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "District"
+     },
+     "village": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Village"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 38.0,
+        "minimum": 6.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat",
+      "description": "India bounds"
+     },
+     "lng": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 98.0,
+        "minimum": 68.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lng"
+     },
+     "area_acres": {
+      "type": "number",
+      "maximum": 1000.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Area Acres"
+     },
+     "soil_type": {
+      "type": "string",
+      "enum": [
+       "alluvial",
+       "black",
+       "red",
+       "laterite",
+       "sandy",
+       "loamy",
+       "clay"
+      ],
+      "title": "Soil Type"
+     },
+     "irrigation": {
+      "type": "string",
+      "enum": [
+       "none",
+       "limited",
+       "canal",
+       "borewell",
+       "drip"
+      ],
+      "title": "Irrigation"
+     },
+     "water_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Notes"
+     },
+     "expected_rent_per_acre_year": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Rent Per Acre Year"
+     },
+     "preferred_farmer_share": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 90.0,
+        "minimum": 10.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred Farmer Share"
+     },
+     "lease_type": {
+      "type": "string",
+      "enum": [
+       "share",
+       "rent",
+       "either"
+      ],
+      "title": "Lease Type",
+      "default": "either"
+     },
+     "available_from": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available From"
+     },
+     "min_lease_months": {
+      "type": "integer",
+      "maximum": 120.0,
+      "minimum": 1.0,
+      "title": "Min Lease Months",
+      "default": 6
+     },
+     "soil": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SoilIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "state",
+     "area_acres",
+     "soil_type",
+     "irrigation"
+    ],
+    "title": "LandIn"
+   },
+   "LandOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "owner_id": {
+      "type": "integer",
+      "title": "Owner Id"
+     },
+     "owner_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owner Name"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "state": {
+      "type": "string",
+      "title": "State"
+     },
+     "district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "District"
+     },
+     "village": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Village"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lng": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lng"
+     },
+     "location_is_approximate": {
+      "type": "boolean",
+      "title": "Location Is Approximate",
+      "default": false
+     },
+     "distance_km": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Distance Km"
+     },
+     "area_acres": {
+      "type": "number",
+      "title": "Area Acres"
+     },
+     "soil_type": {
+      "type": "string",
+      "title": "Soil Type"
+     },
+     "irrigation": {
+      "type": "string",
+      "title": "Irrigation"
+     },
+     "water_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Notes"
+     },
+     "expected_rent_per_acre_year": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Rent Per Acre Year"
+     },
+     "preferred_farmer_share": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred Farmer Share"
+     },
+     "lease_type": {
+      "type": "string",
+      "title": "Lease Type"
+     },
+     "available_from": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available From"
+     },
+     "min_lease_months": {
+      "type": "integer",
+      "title": "Min Lease Months"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "soil": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SoilOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "images": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Images",
+      "default": []
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "owner_id",
+     "title",
+     "description",
+     "state",
+     "district",
+     "village",
+     "lat",
+     "lng",
+     "area_acres",
+     "soil_type",
+     "irrigation",
+     "water_notes",
+     "expected_rent_per_acre_year",
+     "preferred_farmer_share",
+     "lease_type",
+     "available_from",
+     "min_lease_months",
+     "status",
+     "created_at"
+    ],
+    "title": "LandOut"
+   },
+   "LandPlanIn": {
+    "properties": {
+     "season": {
+      "type": "string",
+      "enum": [
+       "kharif",
+       "rabi",
+       "zaid"
+      ],
+      "title": "Season"
+     },
+     "temperature": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Temperature",
+      "description": "empty = seasonal normal / weather service"
+     },
+     "humidity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Humidity"
+     },
+     "rainfall_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rainfall Mm"
+     },
+     "crop": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Crop"
+     },
+     "farmer_share": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Farmer Share"
+     },
+     "market_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Market Price"
+     },
+     "land_size_acres": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Land Size Acres",
+      "description": "default = whole land"
+     }
+    },
+    "type": "object",
+    "required": [
+     "season"
+    ],
+    "title": "LandPlanIn"
+   },
+   "LandUpdate": {
+    "properties": {
+     "title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     },
+     "description": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Description"
+     },
+     "area_acres": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 1000.0,
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Area Acres"
+     },
+     "soil_type": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "alluvial",
+         "black",
+         "red",
+         "laterite",
+         "sandy",
+         "loamy",
+         "clay"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Soil Type"
+     },
+     "irrigation": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "none",
+         "limited",
+         "canal",
+         "borewell",
+         "drip"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Irrigation"
+     },
+     "water_notes": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water Notes"
+     },
+     "expected_rent_per_acre_year": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected Rent Per Acre Year"
+     },
+     "preferred_farmer_share": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 90.0,
+        "minimum": 10.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preferred Farmer Share"
+     },
+     "lease_type": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "share",
+         "rent",
+         "either"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lease Type"
+     },
+     "available_from": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Available From"
+     },
+     "min_lease_months": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 120.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Lease Months"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "AVAILABLE",
+         "INACTIVE"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "soil": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/SoilIn"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "title": "LandUpdate"
+   },
+   "LeaseRequestIn": {
+    "properties": {
+     "land_id": {
+      "type": "integer",
+      "title": "Land Id"
+     },
+     "season": {
+      "type": "string",
+      "enum": [
+       "kharif",
+       "rabi",
+       "zaid"
+      ],
+      "title": "Season"
+     },
+     "proposed_crop": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proposed Crop"
+     },
+     "proposed_farmer_share": {
+      "type": "integer",
+      "maximum": 90.0,
+      "minimum": 10.0,
+      "title": "Proposed Farmer Share"
+     },
+     "settlement_mode": {
+      "type": "string",
+      "enum": [
+       "produce_share",
+       "profit_share"
+      ],
+      "title": "Settlement Mode",
+      "default": "produce_share"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "land_id",
+     "season",
+     "proposed_farmer_share"
+    ],
+    "title": "LeaseRequestIn"
+   },
+   "LeaseRequestOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "land_id": {
+      "type": "integer",
+      "title": "Land Id"
+     },
+     "land_title": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Land Title"
+     },
+     "farmer_id": {
+      "type": "integer",
+      "title": "Farmer Id"
+     },
+     "farmer_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Farmer Name"
+     },
+     "season": {
+      "type": "string",
+      "title": "Season"
+     },
+     "proposed_crop": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Proposed Crop"
+     },
+     "proposed_farmer_share": {
+      "type": "integer",
+      "title": "Proposed Farmer Share"
+     },
+     "settlement_mode": {
+      "type": "string",
+      "title": "Settlement Mode"
+     },
+     "message": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Message"
+     },
+     "farm_plan_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Farm Plan Id"
+     },
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "response_note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Response Note"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "land_id",
+     "farmer_id",
+     "season",
+     "proposed_crop",
+     "proposed_farmer_share",
+     "settlement_mode",
+     "message",
+     "farm_plan_id",
+     "status",
+     "response_note",
+     "created_at"
+    ],
+    "title": "LeaseRequestOut"
+   },
+   "LoginIn": {
+    "properties": {
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     },
+     "password": {
+      "type": "string",
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "email",
+     "password"
+    ],
+    "title": "LoginIn"
+   },
+   "MeUpdate": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 2
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9+\\- ]{7,20}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "language": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^(en|hi)$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Language"
+     }
+    },
+    "type": "object",
+    "title": "MeUpdate"
+   },
+   "NotificationOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "body": {
+      "type": "string",
+      "title": "Body"
+     },
+     "kind": {
+      "type": "string",
+      "title": "Kind"
+     },
+     "link": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Link"
+     },
+     "read": {
+      "type": "boolean",
+      "title": "Read"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "body",
+     "kind",
+     "link",
+     "read",
+     "created_at"
+    ],
+    "title": "NotificationOut"
+   },
+   "OwnerProfileIn": {
+    "properties": {
+     "address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "bio": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bio"
+     }
+    },
+    "type": "object",
+    "title": "OwnerProfileIn"
+   },
+   "OwnerProfileOut": {
+    "properties": {
+     "address": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 500
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Address"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "bio": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bio"
+     },
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "user_id": {
+      "type": "integer",
+      "title": "User Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "user_id"
+    ],
+    "title": "OwnerProfileOut"
+   },
+   "PasswordChange": {
+    "properties": {
+     "old_password": {
+      "type": "string",
+      "title": "Old Password"
+     },
+     "new_password": {
+      "type": "string",
+      "maxLength": 72,
+      "minLength": 8,
+      "title": "New Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "old_password",
+     "new_password"
+    ],
+    "title": "PasswordChange"
+   },
+   "ProfitIn": {
+    "properties": {
+     "crop": {
+      "type": "string",
+      "title": "Crop",
+      "examples": [
+       "wheat"
+      ]
+     },
+     "land_size_acres": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Land Size Acres"
+     },
+     "nitrogen": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nitrogen",
+      "description": "Soil Health Card available N, kg/ha"
+     },
+     "phosphorus": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phosphorus",
+      "description": "available P, kg/ha"
+     },
+     "potassium": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Potassium",
+      "description": "available K, kg/ha"
+     },
+     "ph": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ph"
+     },
+     "organic_carbon": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organic Carbon"
+     },
+     "irrigation": {
+      "type": "string",
+      "enum": [
+       "none",
+       "limited",
+       "canal",
+       "borewell",
+       "drip"
+      ],
+      "title": "Irrigation",
+      "default": "none"
+     },
+     "cost_overrides_per_acre": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cost Overrides Per Acre",
+      "description": "any of ['seeds', 'fertilizer', 'pesticide', 'labour', 'irrigation', 'machinery', 'other']"
+     },
+     "yield_q_per_ha": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Yield Q Per Ha"
+     },
+     "yield_q_per_ha_low": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yield Q Per Ha Low"
+     },
+     "yield_q_per_ha_high": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Yield Q Per Ha High"
+     },
+     "market_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Market Price"
+     }
+    },
+    "type": "object",
+    "required": [
+     "crop",
+     "land_size_acres",
+     "yield_q_per_ha"
+    ],
+    "title": "ProfitIn"
+   },
+   "RegisterIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "format": "email",
+      "title": "Email"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string",
+        "pattern": "^[0-9+\\- ]{7,20}$"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 72,
+      "minLength": 8,
+      "title": "Password"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "FARMER",
+       "LANDOWNER"
+      ],
+      "title": "Role"
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language",
+      "default": "en"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "email",
+     "password",
+     "role"
+    ],
+    "title": "RegisterIn"
+   },
+   "RespondIn": {
+    "properties": {
+     "accept": {
+      "type": "boolean",
+      "title": "Accept"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     },
+     "start_date": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start Date"
+     },
+     "custom_owner_pays": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "propertyNames": {
+         "enum": [
+          "seeds",
+          "fertilizer",
+          "pesticide",
+          "labour",
+          "irrigation",
+          "machinery",
+          "other"
+         ]
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Custom Owner Pays"
+     }
+    },
+    "type": "object",
+    "required": [
+     "accept"
+    ],
+    "title": "RespondIn"
+   },
+   "ShareIn": {
+    "properties": {
+     "gross_revenue_rs": {
+      "type": "number",
+      "title": "Gross Revenue Rs"
+     },
+     "costs_rs": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Costs Rs",
+      "description": "total cost per head: ['seeds', 'fertilizer', 'pesticide', 'labour', 'irrigation', 'machinery', 'other']"
+     },
+     "land_value_rs": {
+      "type": "number",
+      "title": "Land Value Rs",
+      "description": "value of the land for the season (e.g. lease rent)"
+     },
+     "farmer_share": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Farmer Share",
+      "description": "e.g. 75 or 0.75"
+     },
+     "custom_owner_pays": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Custom Owner Pays",
+      "description": "fraction of each head paid by owner"
+     }
+    },
+    "type": "object",
+    "required": [
+     "gross_revenue_rs",
+     "costs_rs",
+     "land_value_rs"
+    ],
+    "title": "ShareIn"
+   },
+   "SoilIn": {
+    "properties": {
+     "ph": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 10.0,
+        "minimum": 3.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ph"
+     },
+     "nitrogen": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nitrogen",
+      "description": "kg/ha (Soil Health Card)"
+     },
+     "phosphorus": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 500.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phosphorus"
+     },
+     "potassium": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Potassium"
+     },
+     "organic_carbon": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 10.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organic Carbon"
+     },
+     "tested_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tested On"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "SOIL_HEALTH_CARD",
+       "LAB",
+       "SELF",
+       "UNKNOWN"
+      ],
+      "title": "Source",
+      "default": "UNKNOWN"
+     }
+    },
+    "type": "object",
+    "title": "SoilIn"
+   },
+   "SoilOut": {
+    "properties": {
+     "ph": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 10.0,
+        "minimum": 3.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ph"
+     },
+     "nitrogen": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nitrogen",
+      "description": "kg/ha (Soil Health Card)"
+     },
+     "phosphorus": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 500.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phosphorus"
+     },
+     "potassium": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 2000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Potassium"
+     },
+     "organic_carbon": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 10.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Organic Carbon"
+     },
+     "tested_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tested On"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "SOIL_HEALTH_CARD",
+       "LAB",
+       "SELF",
+       "UNKNOWN"
+      ],
+      "title": "Source",
+      "default": "UNKNOWN"
+     }
+    },
+    "type": "object",
+    "title": "SoilOut"
+   },
+   "TokenOut": {
+    "properties": {
+     "access_token": {
+      "type": "string",
+      "title": "Access Token"
+     },
+     "token_type": {
+      "type": "string",
+      "title": "Token Type",
+      "default": "bearer"
+     },
+     "user": {
+      "$ref": "#/components/schemas/UserOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "access_token",
+     "user"
+    ],
+    "title": "TokenOut"
+   },
+   "UserOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "email": {
+      "type": "string",
+      "title": "Email"
+     },
+     "phone": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Phone"
+     },
+     "role": {
+      "type": "string",
+      "title": "Role"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language"
+     },
+     "is_active": {
+      "type": "boolean",
+      "title": "Is Active"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "email",
+     "role",
+     "language",
+     "is_active",
+     "created_at"
+    ],
+    "title": "UserOut"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "YieldIn": {
+    "properties": {
+     "crop": {
+      "type": "string",
+      "title": "Crop",
+      "examples": [
+       "wheat"
+      ]
+     },
+     "state": {
+      "type": "string",
+      "title": "State",
+      "examples": [
+       "Madhya Pradesh"
+      ]
+     },
+     "district": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "District",
+      "examples": [
+       "Sehore"
+      ]
+     },
+     "season": {
+      "type": "string",
+      "enum": [
+       "kharif",
+       "rabi",
+       "zaid"
+      ],
+      "title": "Season"
+     },
+     "land_size_acres": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "title": "Land Size Acres",
+      "default": 1
+     },
+     "rainfall_mm": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rainfall Mm",
+      "description": "Expected seasonal rainfall; IMD normal if empty"
+     }
+    },
+    "type": "object",
+    "required": [
+     "crop",
+     "state",
+     "season"
+    ],
+    "title": "YieldIn"
+   }
+  },
+  "securitySchemes": {
+   "HTTPBearer": {
+    "type": "http",
+    "scheme": "bearer"
+   }
+  }
+ }
+}

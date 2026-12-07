@@ -1,0 +1,25 @@
+{
+  "pairs": 181,
+  "setup": "trend factors built from 2016-18 only; target = recorded 2019 yield of each state x crop x season with >= 50,000 ha",
+  "no_trend": {
+    "median_abs_pct_error": 14.0,
+    "median_bias_pct": -7.7,
+    "within_20pct": 59.1
+  },
+  "all_season_trend": {
+    "median_abs_pct_error": 11.7,
+    "median_bias_pct": -0.8,
+    "within_20pct": 71.3
+  },
+  "season_ratio_trend": {
+    "median_abs_pct_error": 11.6,
+    "median_bias_pct": -1.4,
+    "within_20pct": 70.7
+  },
+  "with_trend": {
+    "median_abs_pct_error": 9.3,
+    "median_bias_pct": -2.7,
+    "within_20pct": 71.8
+  },
+  "note": "with_trend = deployed factor: calibrated against the model's own state-level prediction (recorded 2016-18 / model), else the season-aware ratio; season_ratio_trend = ratio of recorded yields 2016-18 / 2009-14 per season; all_season_trend = the first version (mixed seasons)"
+}

@@ -1,0 +1,237 @@
+{
+  "dataset_audit": {
+    "rows": 2200,
+    "classes": 22,
+    "rows_per_class": 100,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "ranges": {
+      "N": [
+        0.0,
+        140.0
+      ],
+      "P": [
+        5.0,
+        145.0
+      ],
+      "K": [
+        5.0,
+        205.0
+      ],
+      "temperature": [
+        8.825674745,
+        43.67549305
+      ],
+      "humidity": [
+        14.25803981,
+        99.98187601
+      ],
+      "ph": [
+        3.504752314,
+        9.93509073
+      ],
+      "rainfall": [
+        20.21126747,
+        298.5601175
+      ]
+    }
+  },
+  "full": {
+    "features": [
+      "N",
+      "P",
+      "K",
+      "temperature",
+      "humidity",
+      "ph",
+      "rainfall"
+    ],
+    "cv_comparison": {
+      "logistic_regression": {
+        "cv_accuracy": 0.9682,
+        "cv_precision_macro": 0.971,
+        "cv_recall_macro": 0.9682,
+        "cv_f1_macro": 0.9678,
+        "cv_accuracy_std": 0.0066
+      },
+      "knn": {
+        "cv_accuracy": 0.9653,
+        "cv_precision_macro": 0.9697,
+        "cv_recall_macro": 0.9653,
+        "cv_f1_macro": 0.965,
+        "cv_accuracy_std": 0.0121
+      },
+      "svm_rbf": {
+        "cv_accuracy": 0.9824,
+        "cv_precision_macro": 0.9841,
+        "cv_recall_macro": 0.9824,
+        "cv_f1_macro": 0.9822,
+        "cv_accuracy_std": 0.0049
+      },
+      "decision_tree": {
+        "cv_accuracy": 0.9875,
+        "cv_precision_macro": 0.9885,
+        "cv_recall_macro": 0.9875,
+        "cv_f1_macro": 0.9875,
+        "cv_accuracy_std": 0.0029
+      },
+      "random_forest": {
+        "cv_accuracy": 0.9943,
+        "cv_precision_macro": 0.995,
+        "cv_recall_macro": 0.9943,
+        "cv_f1_macro": 0.9943,
+        "cv_accuracy_std": 0.0048
+      },
+      "naive_bayes": {
+        "cv_accuracy": 0.9949,
+        "cv_precision_macro": 0.9952,
+        "cv_recall_macro": 0.9949,
+        "cv_f1_macro": 0.9949,
+        "cv_accuracy_std": 0.0042
+      },
+      "xgboost": {
+        "cv_accuracy": 0.992,
+        "cv_precision_macro": 0.9924,
+        "cv_recall_macro": 0.992,
+        "cv_f1_macro": 0.992,
+        "cv_accuracy_std": 0.0033
+      }
+    },
+    "selected": "naive_bayes",
+    "test": {
+      "accuracy": 0.9955,
+      "precision_macro": 0.9959,
+      "recall_macro": 0.9955,
+      "f1_macro": 0.9954
+    },
+    "per_class_f1": {
+      "apple": 1.0,
+      "banana": 1.0,
+      "blackgram": 1.0,
+      "chickpea": 1.0,
+      "coconut": 1.0,
+      "coffee": 1.0,
+      "cotton": 1.0,
+      "grapes": 1.0,
+      "jute": 0.952,
+      "kidneybeans": 1.0,
+      "lentil": 1.0,
+      "maize": 1.0,
+      "mango": 1.0,
+      "mothbeans": 1.0,
+      "mungbean": 1.0,
+      "muskmelon": 1.0,
+      "orange": 1.0,
+      "papaya": 1.0,
+      "pigeonpeas": 1.0,
+      "pomegranate": 1.0,
+      "rice": 0.947,
+      "watermelon": 1.0
+    },
+    "permutation_importance": {
+      "humidity": 0.4439,
+      "K": 0.4359,
+      "rainfall": 0.3534,
+      "P": 0.167,
+      "N": 0.1539,
+      "temperature": 0.0836,
+      "ph": 0.0557
+    }
+  },
+  "climate_only": {
+    "features": [
+      "temperature",
+      "humidity",
+      "ph",
+      "rainfall"
+    ],
+    "cv_comparison": {
+      "logistic_regression": {
+        "cv_accuracy": 0.7761,
+        "cv_precision_macro": 0.773,
+        "cv_recall_macro": 0.7761,
+        "cv_f1_macro": 0.7663,
+        "cv_accuracy_std": 0.0201
+      },
+      "knn": {
+        "cv_accuracy": 0.8886,
+        "cv_precision_macro": 0.9009,
+        "cv_recall_macro": 0.8886,
+        "cv_f1_macro": 0.8853,
+        "cv_accuracy_std": 0.011
+      },
+      "svm_rbf": {
+        "cv_accuracy": 0.9216,
+        "cv_precision_macro": 0.9288,
+        "cv_recall_macro": 0.9216,
+        "cv_f1_macro": 0.9197,
+        "cv_accuracy_std": 0.0082
+      },
+      "decision_tree": {
+        "cv_accuracy": 0.9398,
+        "cv_precision_macro": 0.9433,
+        "cv_recall_macro": 0.9398,
+        "cv_f1_macro": 0.9394,
+        "cv_accuracy_std": 0.0113
+      },
+      "random_forest": {
+        "cv_accuracy": 0.9585,
+        "cv_precision_macro": 0.9616,
+        "cv_recall_macro": 0.9585,
+        "cv_f1_macro": 0.9583,
+        "cv_accuracy_std": 0.0046
+      },
+      "naive_bayes": {
+        "cv_accuracy": 0.9557,
+        "cv_precision_macro": 0.959,
+        "cv_recall_macro": 0.9557,
+        "cv_f1_macro": 0.9554,
+        "cv_accuracy_std": 0.0107
+      },
+      "xgboost": {
+        "cv_accuracy": 0.9563,
+        "cv_precision_macro": 0.9576,
+        "cv_recall_macro": 0.9563,
+        "cv_f1_macro": 0.9559,
+        "cv_accuracy_std": 0.0084
+      }
+    },
+    "selected": "random_forest",
+    "test": {
+      "accuracy": 0.9614,
+      "precision_macro": 0.9623,
+      "recall_macro": 0.9614,
+      "f1_macro": 0.9608
+    },
+    "per_class_f1": {
+      "apple": 0.93,
+      "banana": 0.974,
+      "blackgram": 0.976,
+      "chickpea": 1.0,
+      "coconut": 1.0,
+      "coffee": 1.0,
+      "cotton": 0.952,
+      "grapes": 0.974,
+      "jute": 0.976,
+      "kidneybeans": 1.0,
+      "lentil": 0.976,
+      "maize": 1.0,
+      "mango": 0.976,
+      "mothbeans": 0.947,
+      "mungbean": 1.0,
+      "muskmelon": 1.0,
+      "orange": 0.842,
+      "papaya": 0.872,
+      "pigeonpeas": 0.974,
+      "pomegranate": 0.842,
+      "rice": 0.974,
+      "watermelon": 0.952
+    },
+    "permutation_importance": {
+      "humidity": 0.6561,
+      "rainfall": 0.5757,
+      "temperature": 0.2411,
+      "ph": 0.163
+    }
+  }
+}

@@ -1,0 +1,752 @@
+{
+  "msp": {
+    "rice": {
+      "system": 2441,
+      "published": 2441,
+      "ok": true
+    },
+    "jowar": {
+      "system": 4023,
+      "published": 4023,
+      "ok": true
+    },
+    "bajra": {
+      "system": 2900,
+      "published": 2900,
+      "ok": true
+    },
+    "ragi": {
+      "system": 5205,
+      "published": 5205,
+      "ok": true
+    },
+    "maize": {
+      "system": 2410,
+      "published": 2410,
+      "ok": true
+    },
+    "arhar": {
+      "system": 8450,
+      "published": 8450,
+      "ok": true
+    },
+    "moong": {
+      "system": 8780,
+      "published": 8780,
+      "ok": true
+    },
+    "urad": {
+      "system": 8200,
+      "published": 8200,
+      "ok": true
+    },
+    "groundnut": {
+      "system": 7517,
+      "published": 7517,
+      "ok": true
+    },
+    "sunflower": {
+      "system": 8343,
+      "published": 8343,
+      "ok": true
+    },
+    "soybean": {
+      "system": 5708,
+      "published": 5708,
+      "ok": true
+    },
+    "sesamum": {
+      "system": 10346,
+      "published": 10346,
+      "ok": true
+    },
+    "cotton": {
+      "system": 8267,
+      "published": 8267,
+      "ok": true
+    },
+    "wheat": {
+      "system": 2585,
+      "published": 2585,
+      "ok": true
+    },
+    "barley": {
+      "system": 2150,
+      "published": 2150,
+      "ok": true
+    },
+    "gram": {
+      "system": 5875,
+      "published": 5875,
+      "ok": true
+    },
+    "masoor": {
+      "system": 7000,
+      "published": 7000,
+      "ok": true
+    },
+    "mustard": {
+      "system": 6200,
+      "published": 6200,
+      "ok": true
+    },
+    "sugarcane": {
+      "system": 365,
+      "published": 365,
+      "ok": true
+    }
+  },
+  "a2fl_cost": {
+    "rice": {
+      "system": 1627,
+      "published": 1627,
+      "ok": true
+    },
+    "jowar": {
+      "system": 2682,
+      "published": 2682,
+      "ok": true
+    },
+    "bajra": {
+      "system": 1858,
+      "published": 1858,
+      "ok": true
+    },
+    "ragi": {
+      "system": 3470,
+      "published": 3470,
+      "ok": true
+    },
+    "maize": {
+      "system": 1544,
+      "published": 1544,
+      "ok": true
+    },
+    "arhar": {
+      "system": 5496,
+      "published": 5496,
+      "ok": true
+    },
+    "moong": {
+      "system": 5438,
+      "published": 5438,
+      "ok": true
+    },
+    "urad": {
+      "system": 5418,
+      "published": 5418,
+      "ok": true
+    },
+    "groundnut": {
+      "system": 5011,
+      "published": 5011,
+      "ok": true
+    },
+    "sunflower": {
+      "system": 5562,
+      "published": 5562,
+      "ok": true
+    },
+    "soybean": {
+      "system": 3805,
+      "published": 3805,
+      "ok": true
+    },
+    "sesamum": {
+      "system": 6897,
+      "published": 6897,
+      "ok": true
+    },
+    "cotton": {
+      "system": 5511,
+      "published": 5511,
+      "ok": true
+    },
+    "sugarcane": {
+      "system": 182,
+      "published": 182,
+      "ok": true
+    },
+    "wheat": {
+      "system": 1237,
+      "published": 1237,
+      "ok": true
+    },
+    "gram": {
+      "system": 3695,
+      "published": 3695,
+      "ok": true
+    },
+    "mustard": {
+      "system": 3212,
+      "published": 3212,
+      "ok": true
+    },
+    "masoor": {
+      "system": 3704,
+      "published": 3704,
+      "ok": true
+    },
+    "barley": {
+      "system": 1361,
+      "published": 1361,
+      "ok": true
+    }
+  },
+  "fertiliser": {
+    "urea": {
+      "system_rs_per_bag": 266.5,
+      "published": 266.5,
+      "source": "IFFCO price list, 1 Jan 2025",
+      "ok": true
+    },
+    "dap": {
+      "system_rs_per_bag": 1350.0,
+      "published": 1350,
+      "source": "IFFCO price list, 1 Jan 2025",
+      "ok": true
+    },
+    "mop": {
+      "system_rs_per_bag": 1700.0,
+      "published": 1700,
+      "source": "farmer.in fertiliser price list, Jun 2026",
+      "ok": true
+    }
+  },
+  "rent": {
+    "defaults": {
+      "none": 7000,
+      "limited": 10000,
+      "canal": 15000,
+      "borewell": 16000,
+      "drip": 18000
+    },
+    "state_defaults": {
+      "Punjab": [
+        55000,
+        "Tribune, Jul 2023: Rs 45,000-65,000 per acre, highest in Malwa"
+      ]
+    },
+    "rainfed_default_in_published_range": true,
+    "note": "Irrigated defaults outside Punjab are ASSUMPTIONS (no state survey found); the farm plan warns and asks for the local rent."
+  },
+  "yield": [
+    {
+      "crop": "soybean",
+      "scope": "Madhya Pradesh",
+      "system": 10.67,
+      "published": 10.65,
+      "source": "SOPA 2024: 55.40 lakh t / 52 lakh ha",
+      "diff_pct": 0.2
+    },
+    {
+      "crop": "soybean",
+      "scope": "India",
+      "system": 11.15,
+      "published": 10.63,
+      "source": "SOPA 2024: 125.82 lakh t / 118.32 lakh ha",
+      "diff_pct": 4.9
+    },
+    {
+      "crop": "mustard",
+      "scope": "India",
+      "system": 14.78,
+      "published": 12.71,
+      "source": "SEA 2025-26 estimate: 1,271 kg/ha",
+      "diff_pct": 16.3
+    }
+  ],
+  "yield_backtest_2016_19": {
+    "setup": "history <= 2015 -> predict 2016-2019 state yields (no trend factor); largest state-crop pairs by area",
+    "pairs": 60,
+    "median_abs_pct_error": 11.7,
+    "within_20pct": 71.7,
+    "median_bias_pct": -3.9,
+    "note": "Negative bias = model is below actual, mostly because yields kept rising after 2015 (the trend factor used in deployment corrects this)."
+  },
+  "rainfall": {
+    "states": [
+      {
+        "state": "Karnataka",
+        "old_state_normal_mm": 1445,
+        "farm_weighted_imd_district_normal_mm": 559,
+        "diff_pct": 158.7
+      },
+      {
+        "state": "Maharashtra",
+        "old_state_normal_mm": 1303,
+        "farm_weighted_imd_district_normal_mm": 783,
+        "diff_pct": 66.5
+      },
+      {
+        "state": "Dadra and Nagar Haveli",
+        "old_state_normal_mm": 884,
+        "farm_weighted_imd_district_normal_mm": 2317,
+        "diff_pct": -61.8
+      },
+      {
+        "state": "Chandigarh",
+        "old_state_normal_mm": 453,
+        "farm_weighted_imd_district_normal_mm": 844,
+        "diff_pct": -46.3
+      },
+      {
+        "state": "Himachal Pradesh",
+        "old_state_normal_mm": 709,
+        "farm_weighted_imd_district_normal_mm": 1165,
+        "diff_pct": -39.2
+      },
+      {
+        "state": "Meghalaya",
+        "old_state_normal_mm": 1705,
+        "farm_weighted_imd_district_normal_mm": 2412,
+        "diff_pct": -29.3
+      },
+      {
+        "state": "Jammu and Kashmir",
+        "old_state_normal_mm": 516,
+        "farm_weighted_imd_district_normal_mm": 688,
+        "diff_pct": -25.0
+      },
+      {
+        "state": "West Bengal",
+        "old_state_normal_mm": 1650,
+        "farm_weighted_imd_district_normal_mm": 1325,
+        "diff_pct": 24.6
+      },
+      {
+        "state": "Nagaland",
+        "old_state_normal_mm": 1517,
+        "farm_weighted_imd_district_normal_mm": 1242,
+        "diff_pct": 22.1
+      },
+      {
+        "state": "Sikkim",
+        "old_state_normal_mm": 2119,
+        "farm_weighted_imd_district_normal_mm": 1791,
+        "diff_pct": 18.3
+      },
+      {
+        "state": "Rajasthan",
+        "old_state_normal_mm": 418,
+        "farm_weighted_imd_district_normal_mm": 466,
+        "diff_pct": -10.3
+      },
+      {
+        "state": "Mizoram",
+        "old_state_normal_mm": 1517,
+        "farm_weighted_imd_district_normal_mm": 1685,
+        "diff_pct": -9.9
+      },
+      {
+        "state": "Puducherry",
+        "old_state_normal_mm": 340,
+        "farm_weighted_imd_district_normal_mm": 375,
+        "diff_pct": -9.2
+      },
+      {
+        "state": "Uttar Pradesh",
+        "old_state_normal_mm": 775,
+        "farm_weighted_imd_district_normal_mm": 851,
+        "diff_pct": -9.0
+      },
+      {
+        "state": "Kerala",
+        "old_state_normal_mm": 1956,
+        "farm_weighted_imd_district_normal_mm": 1824,
+        "diff_pct": 7.2
+      },
+      {
+        "state": "Telangana",
+        "old_state_normal_mm": 805,
+        "farm_weighted_imd_district_normal_mm": 751,
+        "diff_pct": 7.1
+      },
+      {
+        "state": "Andaman and Nicobar Islands",
+        "old_state_normal_mm": 1624,
+        "farm_weighted_imd_district_normal_mm": 1746,
+        "diff_pct": -7.0
+      },
+      {
+        "state": "Uttarakhand",
+        "old_state_normal_mm": 1076,
+        "farm_weighted_imd_district_normal_mm": 1151,
+        "diff_pct": -6.5
+      },
+      {
+        "state": "Jharkhand",
+        "old_state_normal_mm": 1045,
+        "farm_weighted_imd_district_normal_mm": 1105,
+        "diff_pct": -5.4
+      },
+      {
+        "state": "Assam",
+        "old_state_normal_mm": 1705,
+        "farm_weighted_imd_district_normal_mm": 1620,
+        "diff_pct": 5.3
+      },
+      {
+        "state": "Gujarat",
+        "old_state_normal_mm": 686,
+        "farm_weighted_imd_district_normal_mm": 723,
+        "diff_pct": -5.2
+      },
+      {
+        "state": "Goa",
+        "old_state_normal_mm": 2839,
+        "farm_weighted_imd_district_normal_mm": 2985,
+        "diff_pct": -4.9
+      },
+      {
+        "state": "Manipur",
+        "old_state_normal_mm": 1517,
+        "farm_weighted_imd_district_normal_mm": 1455,
+        "diff_pct": 4.3
+      },
+      {
+        "state": "Tamil Nadu",
+        "old_state_normal_mm": 340,
+        "farm_weighted_imd_district_normal_mm": 327,
+        "diff_pct": 4.3
+      },
+      {
+        "state": "Bihar",
+        "old_state_normal_mm": 989,
+        "farm_weighted_imd_district_normal_mm": 1021,
+        "diff_pct": -3.1
+      },
+      {
+        "state": "Chhattisgarh",
+        "old_state_normal_mm": 1156,
+        "farm_weighted_imd_district_normal_mm": 1123,
+        "diff_pct": 3.0
+      },
+      {
+        "state": "Arunachal Pradesh",
+        "old_state_normal_mm": 1799,
+        "farm_weighted_imd_district_normal_mm": 1849,
+        "diff_pct": -2.7
+      },
+      {
+        "state": "Haryana",
+        "old_state_normal_mm": 453,
+        "farm_weighted_imd_district_normal_mm": 441,
+        "diff_pct": 2.7
+      },
+      {
+        "state": "Andhra Pradesh",
+        "old_state_normal_mm": 540,
+        "farm_weighted_imd_district_normal_mm": 531,
+        "diff_pct": 1.7
+      },
+      {
+        "state": "Odisha",
+        "old_state_normal_mm": 1131,
+        "farm_weighted_imd_district_normal_mm": 1139,
+        "diff_pct": -0.7
+      },
+      {
+        "state": "Punjab",
+        "old_state_normal_mm": 468,
+        "farm_weighted_imd_district_normal_mm": 465,
+        "diff_pct": 0.6
+      },
+      {
+        "state": "Tripura",
+        "old_state_normal_mm": 1517,
+        "farm_weighted_imd_district_normal_mm": 1512,
+        "diff_pct": 0.4
+      },
+      {
+        "state": "Madhya Pradesh",
+        "old_state_normal_mm": 941,
+        "farm_weighted_imd_district_normal_mm": 941,
+        "diff_pct": 0.0
+      }
+    ],
+    "districts_checked": 630,
+    "districts_where_state_value_off_by_more_than_20pct": 47.1,
+    "districts_where_state_value_off_by_more_than_40pct": 25.6,
+    "examples": {
+      "Madhya Pradesh/Sehore": {
+        "district_normal": 1067.5,
+        "old_state_value": 941
+      },
+      "Maharashtra/Latur": {
+        "district_normal": 752.5,
+        "old_state_value": 1303
+      },
+      "Rajasthan/Jaisalmer": {
+        "district_normal": 158.4,
+        "old_state_value": 418
+      },
+      "Karnataka/Mandya": {
+        "district_normal": 285.1,
+        "old_state_value": 1445
+      },
+      "Punjab/Ludhiana": {
+        "district_normal": 534.2,
+        "old_state_value": 468
+      }
+    },
+    "fix": "Plot rainfall is now compared with the IMD DISTRICT normal (fallback: cropped-area-weighted state normal); the resulting anomaly is what the yield model sees."
+  },
+  "temperature": {
+    "states": [
+      {
+        "state": "Punjab",
+        "old": {
+          "kharif": 30,
+          "rabi": 16,
+          "zaid": 32
+        },
+        "imd_1991_2020": {
+          "kharif": 29.0,
+          "rabi": 16.1,
+          "zaid": 27.5
+        },
+        "max_abs_diff_c": 4.5
+      },
+      {
+        "state": "West Bengal",
+        "old": {
+          "kharif": 29,
+          "rabi": 21,
+          "zaid": 30
+        },
+        "imd_1991_2020": {
+          "kharif": 29.4,
+          "rabi": 23.6,
+          "zaid": 30.1
+        },
+        "max_abs_diff_c": 2.6
+      },
+      {
+        "state": "Uttar Pradesh",
+        "old": {
+          "kharif": 30,
+          "rabi": 18,
+          "zaid": 32
+        },
+        "imd_1991_2020": {
+          "kharif": 29.4,
+          "rabi": 18.9,
+          "zaid": 29.6
+        },
+        "max_abs_diff_c": 2.4
+      },
+      {
+        "state": "Rajasthan",
+        "old": {
+          "kharif": 30,
+          "rabi": 19,
+          "zaid": 33
+        },
+        "imd_1991_2020": {
+          "kharif": 29.6,
+          "rabi": 19.7,
+          "zaid": 30.6
+        },
+        "max_abs_diff_c": 2.4
+      },
+      {
+        "state": "Uttarakhand",
+        "old": {
+          "kharif": 24,
+          "rabi": 14,
+          "zaid": 24
+        },
+        "imd_1991_2020": {
+          "kharif": 26.1,
+          "rabi": 16.2,
+          "zaid": 25.6
+        },
+        "max_abs_diff_c": 2.2
+      },
+      {
+        "state": "Haryana",
+        "old": {
+          "kharif": 30,
+          "rabi": 17,
+          "zaid": 32
+        },
+        "imd_1991_2020": {
+          "kharif": 30.8,
+          "rabi": 17.8,
+          "zaid": 29.9
+        },
+        "max_abs_diff_c": 2.1
+      },
+      {
+        "state": "Jharkhand",
+        "old": {
+          "kharif": 27,
+          "rabi": 20,
+          "zaid": 30
+        },
+        "imd_1991_2020": {
+          "kharif": 26.2,
+          "rabi": 19.7,
+          "zaid": 27.9
+        },
+        "max_abs_diff_c": 2.1
+      },
+      {
+        "state": "Odisha",
+        "old": {
+          "kharif": 28,
+          "rabi": 23,
+          "zaid": 31
+        },
+        "imd_1991_2020": {
+          "kharif": 29.0,
+          "rabi": 24.9,
+          "zaid": 30.8
+        },
+        "max_abs_diff_c": 1.9
+      },
+      {
+        "state": "Bihar",
+        "old": {
+          "kharif": 29,
+          "rabi": 19,
+          "zaid": 31
+        },
+        "imd_1991_2020": {
+          "kharif": 29.5,
+          "rabi": 19.9,
+          "zaid": 29.3
+        },
+        "max_abs_diff_c": 1.7
+      },
+      {
+        "state": "Madhya Pradesh",
+        "old": {
+          "kharif": 27.5,
+          "rabi": 20,
+          "zaid": 32
+        },
+        "imd_1991_2020": {
+          "kharif": 27.2,
+          "rabi": 21.1,
+          "zaid": 30.4
+        },
+        "max_abs_diff_c": 1.6
+      },
+      {
+        "state": "Assam",
+        "old": {
+          "kharif": 28,
+          "rabi": 19,
+          "zaid": 26
+        },
+        "imd_1991_2020": {
+          "kharif": 28.6,
+          "rabi": 20.5,
+          "zaid": 26.3
+        },
+        "max_abs_diff_c": 1.5
+      },
+      {
+        "state": "Tamil Nadu",
+        "old": {
+          "kharif": 29,
+          "rabi": 26,
+          "zaid": 30
+        },
+        "imd_1991_2020": {
+          "kharif": 30.4,
+          "rabi": 26.6,
+          "zaid": 31.2
+        },
+        "max_abs_diff_c": 1.4
+      },
+      {
+        "state": "Chhattisgarh",
+        "old": {
+          "kharif": 28,
+          "rabi": 22,
+          "zaid": 32
+        },
+        "imd_1991_2020": {
+          "kharif": 28.4,
+          "rabi": 23.2,
+          "zaid": 31.4
+        },
+        "max_abs_diff_c": 1.2
+      },
+      {
+        "state": "Telangana",
+        "old": {
+          "kharif": 28,
+          "rabi": 24,
+          "zaid": 32
+        },
+        "imd_1991_2020": {
+          "kharif": 27.3,
+          "rabi": 24.7,
+          "zaid": 30.8
+        },
+        "max_abs_diff_c": 1.2
+      },
+      {
+        "state": "Karnataka",
+        "old": {
+          "kharif": 25,
+          "rabi": 23,
+          "zaid": 28
+        },
+        "imd_1991_2020": {
+          "kharif": 24.4,
+          "rabi": 23.6,
+          "zaid": 26.9
+        },
+        "max_abs_diff_c": 1.1
+      },
+      {
+        "state": "Gujarat",
+        "old": {
+          "kharif": 29,
+          "rabi": 23,
+          "zaid": 31
+        },
+        "imd_1991_2020": {
+          "kharif": 30.0,
+          "rabi": 23.5,
+          "zaid": 31.8
+        },
+        "max_abs_diff_c": 1.0
+      },
+      {
+        "state": "Kerala",
+        "old": {
+          "kharif": 27,
+          "rabi": 27,
+          "zaid": 29
+        },
+        "imd_1991_2020": {
+          "kharif": 27.3,
+          "rabi": 27.9,
+          "zaid": 28.8
+        },
+        "max_abs_diff_c": 0.9
+      },
+      {
+        "state": "Maharashtra",
+        "old": {
+          "kharif": 27,
+          "rabi": 23,
+          "zaid": 30
+        },
+        "imd_1991_2020": {
+          "kharif": 27.0,
+          "rabi": 23.0,
+          "zaid": 30.1
+        },
+        "max_abs_diff_c": 0.1
+      }
+    ],
+    "fix": "Replaced by IMD 1991-2020 station normals (one representative station per state)."
+  }
+}

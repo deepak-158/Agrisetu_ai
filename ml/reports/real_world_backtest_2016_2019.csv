@@ -1,0 +1,61 @@
+state,crop,season,actual_2016_19_q_ha,predicted_q_ha,pct_error
+Uttar Pradesh,wheat,Rabi,36.82,30.15,-18.1
+Madhya Pradesh,wheat,Rabi,34.72,28.1,-19.1
+Uttar Pradesh,rice,Kharif,39.57,37.87,-4.3
+Madhya Pradesh,soybean,Kharif,9.82,10.87,10.7
+Maharashtra,cotton,Kharif,8.71,7.09,-18.6
+Chhattisgarh,rice,Kharif,26.9,31.23,16.1
+West Bengal,rice,Kharif,41.73,40.92,-1.9
+Maharashtra,soybean,Kharif,11.33,10.43,-7.9
+Punjab,wheat,Rabi,50.79,48.22,-5.1
+Odisha,rice,Kharif,33.13,31.96,-3.5
+Punjab,rice,Kharif,62.23,62.99,1.2
+Madhya Pradesh,gram,Rabi,14.35,10.01,-30.2
+Bihar,rice,Kharif,35.85,46.37,29.3
+Gujarat,cotton,Kharif,14.61,15.0,2.7
+Haryana,wheat,Rabi,48.26,47.25,-2.1
+Madhya Pradesh,rice,Kharif,33.48,24.34,-27.3
+Maharashtra,jowar,Rabi,6.29,6.16,-2.1
+Uttar Pradesh,sugarcane,Kharif,785.46,680.23,-13.4
+Bihar,wheat,Rabi,28.35,25.94,-8.5
+Maharashtra,gram,Rabi,9.65,7.12,-26.2
+Assam,rice,Kharif,31.19,30.71,-1.5
+Telangana,cotton,Kharif,13.28,11.9,-10.4
+Madhya Pradesh,urad,Kharif,6.15,3.72,-39.5
+Gujarat,groundnut,Kharif,20.53,14.79,-28.0
+Andhra Pradesh,rice,Kharif,50.91,43.92,-13.7
+Jharkhand,rice,Kharif,32.16,17.05,-47.0
+Haryana,rice,Kharif,48.89,51.85,6.1
+Maharashtra,rice,Kharif,30.78,29.13,-5.4
+Maharashtra,arhar,Kharif,9.96,6.13,-38.5
+Madhya Pradesh,maize,Kharif,32.58,17.59,-46.0
+Tamil Nadu,rice,Kharif,47.49,50.79,6.9
+Karnataka,arhar,Kharif,7.8,6.94,-11.0
+Karnataka,maize,Kharif,30.95,32.6,5.3
+Telangana,rice,Kharif,50.5,50.8,0.6
+Karnataka,gram,Rabi,6.46,7.39,14.4
+Maharashtra,wheat,Rabi,16.6,14.51,-12.6
+Gujarat,wheat,Rabi,30.17,29.14,-3.4
+Karnataka,rice,Kharif,43.68,46.77,7.1
+Uttar Pradesh,bajra,Kharif,19.99,19.52,-2.4
+Maharashtra,sugarcane,Whole Year,840.38,929.7,10.6
+Karnataka,jowar,Rabi,9.88,11.12,12.6
+Gujarat,rice,Kharif,33.02,32.01,-3.1
+Maharashtra,bajra,Kharif,7.96,8.23,3.4
+Madhya Pradesh,mustard,Rabi,13.99,12.22,-12.7
+Andhra Pradesh,groundnut,Kharif,7.69,5.48,-28.7
+Maharashtra,maize,Kharif,23.72,26.67,12.4
+Uttar Pradesh,mustard,Rabi,13.48,10.47,-22.3
+Uttar Pradesh,maize,Kharif,21.44,19.29,-10.0
+Haryana,cotton,Kharif,15.25,22.11,45.0
+Karnataka,cotton,Kharif,13.0,14.06,8.2
+Karnataka,ragi,Kharif,14.98,19.24,28.4
+Andhra Pradesh,cotton,Kharif,11.64,14.8,27.1
+Madhya Pradesh,cotton,Kharif,7.84,8.32,6.1
+Haryana,mustard,Rabi,19.32,18.24,-5.6
+West Bengal,mustard,Rabi,11.69,10.98,-6.1
+Uttar Pradesh,potato,Rabi,267.98,231.63,-13.6
+Uttar Pradesh,gram,Rabi,12.34,7.84,-36.5
+Uttar Pradesh,urad,Kharif,5.03,5.8,15.3
+Maharashtra,jowar,Kharif,8.74,11.79,34.9
+Madhya Pradesh,masoor,Rabi,9.92,5.02,-49.4
